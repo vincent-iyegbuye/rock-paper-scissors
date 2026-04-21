@@ -67,15 +67,39 @@ function playGame() {
         console.log(`Score -> Human: ${humanScore}, Computer: ${computerScore}`);
     }
 
-    for (let index = 0; index < 5; index++) {
-        let humanChoice = getHumanChoice();
-        let computerChoice = getComputerChoice();
+    const playRock = document.createElement('button');
+    const playPaper = document.createElement('button');
+    const playScissors = document.createElement('button');
 
-        console.log(`You chose: ${humanChoice}`);
-        console.log(`Computer chose: ${computerChoice}`);
+    playRock.setAttribute('id', 'rock');
+    playPaper.setAttribute('id', 'paper');
+    playScissors.setAttribute('id', 'scissors');
 
-        playRound(humanChoice, computerChoice);
-    }
+
+
+
+    const div = document.createElement('div');
+    div.classList.add('results');
+    document.body.append(div);
+    div.appendChild(playRock);
+    div.appendChild(playPaper);
+    div.appendChild(playScissors);
+
+
+    const buttons = document.querySelectorAll('button');
+
+    buttons.forEach((btn) => {
+        btn.textContent = btn.id;
+        btn.addEventListener("click",() =>{
+            let humanChoice = btn.id;
+            let computerChoice = getComputerChoice();
+            playRound(humanChoice,computerChoice);
+
+        });
+    });
+
+
+
 
     console.log("Final Score:");
     console.log(`Human: ${humanScore}, Computer: ${computerScore}`);
