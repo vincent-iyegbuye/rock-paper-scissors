@@ -109,14 +109,13 @@ function playGame() {
         roundsPlayed++;
         scoreDisplay.textContent = `Score -> Human: ${humanScore}, Computer: ${computerScore}`;
 
-        if (roundsPlayed === 5) {
-            if (humanScore > computerScore) {
-                finalResult.textContent = "Final Result: You won the game!";
-            } else if (computerScore > humanScore) {
-                finalResult.textContent = "Final Result: Computer won the game!";
+        if (humanScore === 5 || computerScore === 5) {
+            if (humanScore === 5) {
+                finalResult.textContent = "🎉 You won the game!";
             } else {
-                finalResult.textContent = "Final Result: The game is a draw!";
+                finalResult.textContent = "💻 Computer won the game!";
             }
+
 
             buttons.forEach(btn => btn.disabled = true);
         }
